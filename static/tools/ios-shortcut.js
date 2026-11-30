@@ -134,8 +134,18 @@ stats: ${JSON.stringify(data.data.setLegacyStats, null, 2)}
 <!-- more -->
 `;
 
-const encodedFileText = encodeURIComponent(fileText);
 const filename = `${state.puzzleDate}/index.md`;
-const githubQueryLink = `https://github.com/tphummel/wordle/new/main/content/w?quick_pull=1&commit-choice=quick-pull&message=add+puzzle+${state.puzzleDate}+${state.dayOffset}&target_branch=${state.puzzleDate}_${state.dayOffset}&same_repo=1&guidance_task=&labels=puzzle&value=${encodedFileText}&filename=${filename}`;
-// Call completion to finish
-completion(githubQueryLink);
+
+// Hand a JSON payload back to the Shortcut. The Shortcut then:
+//   1. Gets the "fileText" etc. from this dictionary
+//   2. Asks for freeform input ("How did the puzzle go?")
+//   3. POSTs { ...payload, note } to /add-puzzle (see functions/add-puzzle.js),
+//      which commits the file, opens the PR, and adds the `puzzle` label.
+// The note is appended after the `<!-- more -->` marker as the page content.
+completion(JSON.stringify({
+    branch: `${state.puzzleDate}_${state.dayOffset}`,
+    path: `content/w/${filename}`,
+    message: `add puzzle ${state.puzzleDate} ${state.dayOffset}`,
+    title: `add puzzle ${state.puzzleDate} ${state.dayOffset}`,
+    fileText,
+}));
