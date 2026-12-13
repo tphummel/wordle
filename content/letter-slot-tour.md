@@ -2,7 +2,7 @@
 title: Letter Slot Tour
 ---
 
-Definition: Puzzles where a letter appears in all five positions/slots 1-5.
+Definition: Puzzles where a letter appears in all five positions/slots 1-5 across all guesses.
 
 {{< om.inline >}}
   {{ $wordles := where .Site.RegularPages "Section" "w" }}
